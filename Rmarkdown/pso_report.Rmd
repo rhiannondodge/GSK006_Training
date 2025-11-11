@@ -1,0 +1,105 @@
+---
+title: 
+output: 
+  officedown::rdocx_document: 
+    mapstyles:
+  html_document:
+    df_print: paged
+    toc: TRUE
+    toc_float:
+      collapsed: TRUE
+      smooth_scroll: TRUE
+    self_contained: yes
+  pdf_document:
+    toc: FALSE
+    latex_engine: xelatex
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(officedown)
+library(officer)
+library(flextable)
+library(knitr)
+
+table1.1 <- readRDS(paste0(project_tables_folder,"/table1_1.RDS"))
+table1.2 <- readRDS(paste0(project_tables_folder,"/table1_2.RDS"))
+table1.3 <- readRDS(paste0(project_tables_folder,"/table1_3.RDS"))
+
+```
+
+
+***Table 1.1.*** Patient sociodemographic and health characteristics at index visit for bimekizumab initiators
+```{r, echo = FALSE, include = TRUE, results = "asis"}
+
+table1.1 %>% 
+as_flex_table() %>% 
+  flextable_row_header_footnote(
+    labelName = "Race"
+    ,footnoteText = "Other race includes Native Hawaiian/Pacific Islander, American Indian/Alaska Native, Multiracial, Other."
+    ,footnoteSymbol = " a"
+    ,matchCase = TRUE
+  ) |>
+  flextable_row_header_footnote(
+    labelName = "Work Status"
+    ,footnoteText = "Other work status includes part-time, not working for pay, student, disabled, retired."
+    ,footnoteSymbol = " b"
+    ,matchCase = FALSE
+  ) |>
+  flextable_row_header_footnote(
+    labelName = "Infection"
+    ,footnoteText = "Infections include Joint/bursa, cellulitis/skin, sinusitis, Candida, diverticulitis, sepsis, pneumonia, bronchitis, gastroenteritis, meningitis/encephalitis, urinary tract, upper respiratory, TB, and other. Infections resulting in Hospitalization or administration of IV antibiotics indicates serious infection."
+    ,footnoteSymbol = " c"
+    ,matchCase = TRUE
+  ) |>
+  flextable_row_header_footnote(
+    labelName = "Cardiovascular disease"
+    ,footnoteText = "Cardiovascular disease includes baseline history of any of the following: cardiac revascularization procedure, ventricular arrhythmia, cardiac arrest, myocardial infarction, acute coronary syndrome, unstable angina, coronary artery disease, congestive heart failure, peripheral vascular disease, peripheral arterial disease"
+    ,footnoteSymbol = " d"
+    ,matchCase = FALSE
+  ) |>
+  flextable_row_header_footnote(
+    labelName = "Cerebrovascular disease"
+    ,footnoteText = "Cerebrovascular disease includes a baseline history of any of the following: stroke, TIA."
+    ,footnoteSymbol = " e"
+    ,matchCase = FALSE
+  ) |>
+  flextable_row_header_footnote(
+    labelName = "Number of comorbidities"
+    ,footnoteText = "The number of comorbidities is a sum of the following physician reported comorbidities: myocardial infarction, congestive heart failure, peripheral vascular disease, cerebrovascular disease, chronic obstructive pulmonary disease, peptic ulcer, diabetes mellitus, lymphoma, solid tumor cancer (excluding nonmelanoma cancer of the skin), and liver disease."
+    ,footnoteSymbol = " f"
+    ,matchCase = TRUE
+  ) |>
+  formatFlextableForOutput()
+
+
+```
+
+
+\newpage
+
+***Table 1.2.*** Patient disease characteristics at index visit for bimekizumab initiators
+
+```{r, echo = FALSE, include = TRUE, results = "asis"}
+
+table1.2 %>% 
+as_flex_table() %>% 
+  formatFlextableForOutput()
+
+
+```
+
+
+\newpage
+
+***Table 1.3.*** Patient treatment characteristics at index visit for bimekizumab initiators
+
+```{r, echo = FALSE, include = TRUE, results = "asis"}
+
+table1.3 %>% 
+as_flex_table() %>% 
+  formatFlextableForOutput()
+
+
+```

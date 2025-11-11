@@ -1,0 +1,13 @@
+###
+# Configuration file
+#
+# Create a copy of config.R.default in your project folder
+# Rename it to config.R
+#     (which will be .gitignored - but will still be pulled into the R script for your personal use)
+# Update the links below to your personalized URL routing for Sharepoint
+
+# Personal Sharepoint url to the base registry folder with the analytic datasets
+registry_data_folder_url <- ""
+
+# Personal Sharepoint url to the base query project Sharepoint folder
+query_project_folder <- ""
